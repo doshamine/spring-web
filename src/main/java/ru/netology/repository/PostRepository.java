@@ -1,9 +1,7 @@
 package ru.netology.repository;
 
 import org.springframework.stereotype.Repository;
-import ru.netology.model.Post;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -13,25 +11,25 @@ import java.util.stream.Collectors;
 
 @Repository
 public class PostRepository {
-  private final Map<Long, Post> postMap = new ConcurrentHashMap<>();
+  private final Map<Long, PostEntity> postMap = new ConcurrentHashMap<>();
   private AtomicLong UID = new AtomicLong(1L);
 
-  public List<Post> all() {
+  public List<PostEntity> all() {
     return postMap.values().stream().collect(Collectors.toList());
   }
 
-  public Optional<Post> getById(long id) {
+  public Optional<PostEntity> getById(long id) {
     return Optional.ofNullable(postMap.get(id));
   }
 
-  public Optional<Post> save(Post post) {
+  public Optional<PostEntity> save(PostEntity post) {
     long id = post.getId();
 
     if (id == 0) {
       id = UID.getAndIncrement();
       post.setId(id);
     } else {
-      Post oldPost = postMap.get(id);
+      PostEntity oldPost = postMap.get(id);
       if (oldPost == null) {
         return Optional.empty();
       }
@@ -41,7 +39,7 @@ public class PostRepository {
     return Optional.of(post);
   }
 
-  public Optional<Post> removeById(long id) {
+  public Optional<PostEntity> removeById(long id) {
     return Optional.ofNullable(postMap.remove(id));
   }
 }
